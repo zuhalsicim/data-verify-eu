@@ -1,0 +1,172 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dve": "https://zuhalsicimkaradavut.com/data-verify-eu/vocab#"
+  },
+  "@type": "prov:Bundle",
+  "dct:title": "DATA-VERIFY-EU Machine-Readable Conformance Provenance Manifest",
+  "dct:conformsTo": [
+    "EU Data Act Regulation (EU) 2023/2854 Articles 33-35",
+    "CEN/CLC/JTC 25 Mandate M/614 (WG 3 & WG 4)",
+    "ISO/IEC JTC 1/SC 38 Cloud Portability",
+    "ETSI TR 104 180 V1.1.1 / DEN/DATA-00304311 (EN 304 311 Q-DATAI)",
+    "OASIS SARIF 2.1.0"
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:SoftwareAgent",
+    "dct:identifier": "data-verify-eu@0.1.0",
+    "dcat:landingPage": "https://github.com/zuhalsicim/data-verify-eu"
+  },
+  "dve:allPassed": false,
+  "dve:audits": [
+    {
+      "dataset_id": "eu-eo-compliant-dataspace",
+      "timestamp_utc": "2026-12-28T11:08:52Z",
+      "tool_version": "0.1.0",
+      "record_count": 3,
+      "dataset_sha256": "e5d2cda2a75b2810ff4c8520365efdfdaa19372729d447db7a0de28d95e8a7ac",
+      "passed": true,
+      "metrics": {
+        "etsi_tr_104_180_completeness": 1.0,
+        "etsi_tr_104_180_uniqueness": 1.0,
+        "etsi_tr_104_180_schema_errors": 0,
+        "etsi_tr_104_180_timeliness_tz_warnings": 0,
+        "etsi_tr_104_180_privacy_pii_leaks": 0,
+        "dcat_missing_metadata_keys": []
+      },
+      "findings": []
+    },
+    {
+      "dataset_id": "eu-eo-switching-lossless",
+      "timestamp_utc": "2026-12-28T11:08:52Z",
+      "tool_version": "0.1.0",
+      "record_count": 3,
+      "dataset_sha256": "1e3a3affa941185429a9356d5f7c5dec5c7c80577e032a109ce651223af8fda2",
+      "passed": true,
+      "metrics": {
+        "source_records": 3,
+        "exported_records": 3,
+        "missing_keys_count": 0,
+        "max_relative_error": 0.0,
+        "max_absolute_error": 0.0,
+        "precision_drift_violations": 0,
+        "dropped_or_altered_metadata": []
+      },
+      "findings": []
+    },
+    {
+      "dataset_id": "eu-cloud-switching-fp32-drift",
+      "timestamp_utc": "2026-12-28T11:08:52Z",
+      "tool_version": "0.1.0",
+      "record_count": 3,
+      "dataset_sha256": "68e9d3558d381d9bd2c72e010736fc351dec6f43e53a5ab7ab4abb9dc0a2dbd1",
+      "passed": false,
+      "metrics": {
+        "source_records": 3,
+        "exported_records": 3,
+        "missing_keys_count": 0,
+        "max_relative_error": 4.310316134767109e-08,
+        "max_absolute_error": 1.1870693754190142e-05,
+        "precision_drift_violations": 3,
+        "dropped_or_altered_metadata": [
+          "crs_or_domain",
+          "units"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "DVE007",
+          "severity": "error",
+          "message": "Silent precision drift on key 'DE-MR-001', field 'temp_kelvin': source=274.1528391042 vs exported=274.15283203125 (rel_err=2.580e-08 > tol=1.0e-09).",
+          "location": "eu-cloud-switching-fp32-drift:key[DE-MR-001].temp_kelvin",
+          "standard_ref": "EU Data Act Art. 35 / ETSI TR 104 180 (Accuracy & Reliability)",
+          "metric_value": 2.57992950466343e-08,
+          "threshold": 1e-09
+        },
+        {
+          "rule_id": "DVE007",
+          "severity": "error",
+          "message": "Silent precision drift on key 'DE-MR-002', field 'temp_kelvin': source=275.4019283746 vs exported=275.40191650390625 (rel_err=4.310e-08 > tol=1.0e-09).",
+          "location": "eu-cloud-switching-fp32-drift:key[DE-MR-002].temp_kelvin",
+          "standard_ref": "EU Data Act Art. 35 / ETSI TR 104 180 (Accuracy & Reliability)",
+          "metric_value": 4.310316134767109e-08,
+          "threshold": 1e-09
+        },
+        {
+          "rule_id": "DVE007",
+          "severity": "error",
+          "message": "Silent precision drift on key 'EU-BE-003', field 'temp_kelvin': source=276.8812345678 vs exported=276.8812255859375 (rel_err=3.244e-08 > tol=1.0e-09).",
+          "location": "eu-cloud-switching-fp32-drift:key[EU-BE-003].temp_kelvin",
+          "standard_ref": "EU Data Act Art. 35 / ETSI TR 104 180 (Accuracy & Reliability)",
+          "metric_value": 3.243940495604271e-08,
+          "threshold": 1e-09
+        },
+        {
+          "rule_id": "DVE008",
+          "severity": "error",
+          "message": "Metadata 'crs_or_domain' altered/dropped during export: 'EPSG:4326' -> None.",
+          "location": "eu-cloud-switching-fp32-drift:metadata.crs_or_domain",
+          "standard_ref": "EU Data Act Art. 33 / CEN-CLC JTC 25 WG 3 (DCAT) / ETSI TR 104 409",
+          "metric_value": null,
+          "threshold": null
+        },
+        {
+          "rule_id": "DVE008",
+          "severity": "error",
+          "message": "Metadata 'units' altered/dropped during export: 'K (SI Kelvin)' -> None.",
+          "location": "eu-cloud-switching-fp32-drift:metadata.units",
+          "standard_ref": "EU Data Act Art. 33 / CEN-CLC JTC 25 WG 3 (DCAT) / ETSI TR 104 409",
+          "metric_value": null,
+          "threshold": null
+        }
+      ]
+    },
+    {
+      "dataset_id": "eu-dataspace-quality-defects",
+      "timestamp_utc": "2026-12-28T11:08:52Z",
+      "tool_version": "0.1.0",
+      "record_count": 2,
+      "dataset_sha256": "df1ad5a18809e8e511fd9ccf4ecbbd9dd7e963fe692e30eeec7e57ff56ba6f8b",
+      "passed": false,
+      "metrics": {
+        "etsi_tr_104_180_completeness": 1.0,
+        "etsi_tr_104_180_uniqueness": 0.5,
+        "etsi_tr_104_180_schema_errors": 0,
+        "etsi_tr_104_180_timeliness_tz_warnings": 1,
+        "etsi_tr_104_180_privacy_pii_leaks": 1,
+        "dcat_missing_metadata_keys": []
+      },
+      "findings": [
+        {
+          "rule_id": "DVE004",
+          "severity": "warning",
+          "message": "Timestamp 'observed_at'='2026-12-28 10:00:00' lacks explicit ISO-8601 timezone offset at row 0.",
+          "location": "eu-dataspace-quality-defects:row[0].observed_at",
+          "standard_ref": "ETSI TR 104 180 (Timeliness) / ISO-IEC JTC 1 SC 38 Portability",
+          "metric_value": null,
+          "threshold": null
+        },
+        {
+          "rule_id": "DVE005",
+          "severity": "error",
+          "message": "Potential unmasked personal identifier (email/IBAN) in 'station_region' at row 0.",
+          "location": "eu-dataspace-quality-defects:row[0].station_region",
+          "standard_ref": "ETSI TR 104 180 (Privacy) / EU Data Act & GDPR",
+          "metric_value": null,
+          "threshold": null
+        },
+        {
+          "rule_id": "DVE002",
+          "severity": "error",
+          "message": "Duplicate primary key 'REC-1' at row 1.",
+          "location": "eu-dataspace-quality-defects:row[1].id",
+          "standard_ref": "ETSI TR 104 180 (Uniqueness & Consistency) / CEN-CLC JTC 25 WG 3",
+          "metric_value": null,
+          "threshold": null
+        }
+      ]
+    }
+  ]
+}
